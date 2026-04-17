@@ -100,6 +100,8 @@ npm run dev
 ---
 
 ## How It Works
+
+```text
 User types natural language in chat
 ↓
 FastAPI /chat endpoint
@@ -115,6 +117,7 @@ Returns { fields, reply, tool_used }
 Redux updates form fields
 ↓
 Form auto-populates on left panel
+```
 
 ---
 
