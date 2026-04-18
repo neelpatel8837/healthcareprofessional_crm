@@ -33,15 +33,12 @@ export default function FormPanel() {
 
   return (
     <div style={styles.container}>
-      {/* Page Title */}
       <h2 style={styles.pageTitle}>Log HCP Interaction</h2>
 
-      {/* Section: Interaction Details */}
       <div style={styles.section}>
         <div style={styles.sectionTitle}>Interaction Details</div>
 
         <div style={styles.row}>
-          {/* HCP Name */}
           <div style={styles.fieldGroup}>
             <label style={styles.label}>HCP Name</label>
             <div style={styles.readonlyInput}>
@@ -51,7 +48,6 @@ export default function FormPanel() {
             </div>
           </div>
 
-          {/* Interaction Type */}
           <div style={styles.fieldGroup}>
             <label style={styles.label}>Interaction Type</label>
             <div style={styles.readonlyInput}>
@@ -63,7 +59,6 @@ export default function FormPanel() {
         </div>
 
         <div style={styles.row}>
-          {/* Date */}
           <div style={styles.fieldGroup}>
             <label style={styles.label}>Date</label>
             <div style={styles.readonlyInput}>
@@ -73,7 +68,6 @@ export default function FormPanel() {
             </div>
           </div>
 
-          {/* Time */}
           <div style={styles.fieldGroup}>
             <label style={styles.label}>Time</label>
             <div style={styles.readonlyInput}>
@@ -84,7 +78,6 @@ export default function FormPanel() {
           </div>
         </div>
 
-        {/* Attendees */}
         <div style={styles.fieldGroupFull}>
           <label style={styles.label}>Attendees</label>
           <div style={styles.readonlyInput}>
@@ -95,17 +88,16 @@ export default function FormPanel() {
         </div>
       </div>
 
-      {/* Section: Topics Discussed */}
       <div style={styles.section}>
         <div style={styles.sectionTitle}>Topics Discussed</div>
-        <div style={styles.readonlyTextarea}>
-          {form.topics_discussed || (
-            <span style={styles.placeholder}>Enter key discussion points...</span>
-          )}
-        </div>
+        <textarea
+          readOnly
+          style={styles.actualTextarea}
+          value={form.topics_discussed}
+          placeholder="Enter key discussion points..."
+        />
       </div>
 
-      {/* Section: Materials Shared / Samples */}
       <div style={styles.section}>
         <div style={styles.sectionTitle}>Materials Shared / Samples Distributed</div>
 
@@ -126,7 +118,6 @@ export default function FormPanel() {
         </div>
       </div>
 
-      {/* Section: Sentiment */}
       <div style={styles.section}>
         <div style={styles.sectionTitle}>Observed / Inferred HCP Sentiment</div>
         <div style={styles.sentimentRow}>
@@ -159,27 +150,26 @@ export default function FormPanel() {
         </div>
       </div>
 
-      {/* Section: Outcomes */}
       <div style={styles.section}>
         <div style={styles.sectionTitle}>Outcomes</div>
-        <div style={styles.readonlyTextarea}>
-          {form.outcomes || (
-            <span style={styles.placeholder}>Key outcomes or agreements...</span>
-          )}
-        </div>
+        <textarea
+          readOnly
+          style={styles.actualTextarea}
+          value={form.outcomes}
+          placeholder="Key outcomes or agreements..."
+        />
       </div>
 
-      {/* Section: Follow-up Actions */}
       <div style={styles.section}>
         <div style={styles.sectionTitle}>Follow-up Actions</div>
-        <div style={styles.readonlyInput}>
-          {form.followup_actions || (
-            <span style={styles.placeholder}>No follow-up actions set.</span>
-          )}
-        </div>
+        <textarea
+          readOnly
+          style={styles.actualTextarea}
+          value={form.followup_actions}
+          placeholder="Follow-up actions..."
+        />
       </div>
 
-      {/* Action Buttons */}
       <div style={styles.buttonRow}>
         <button
           onClick={() => dispatch(resetForm())}
@@ -221,8 +211,7 @@ const styles = {
     fontFamily: 'Inter, sans-serif',
     fontSize: '13px',
     fontWeight: '600',
-    color: '#6b7280',
-    textTransform: 'uppercase',
+    color: '#181818',
     letterSpacing: '0.05em',
     marginBottom: '12px',
   },
@@ -276,7 +265,20 @@ const styles = {
   },
   placeholder: {
     color: '#9ca3af',
-    fontStyle: 'italic',
+  },
+  actualTextarea: {
+    width: '100%',
+    padding: '10px 12px',
+    borderRadius: '8px',
+    border: '1px solid #e5e7eb',
+    backgroundColor: '#f9fafb',
+    fontFamily: 'monospace',
+    fontSize: '13px',
+    color: '#1a1a2e',
+    minHeight: '80px',
+    resize: 'vertical',
+    outline: 'none',
+    boxSizing: 'border-box',
   },
   sentimentRow: {
     display: 'flex',

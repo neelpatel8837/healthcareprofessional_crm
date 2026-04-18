@@ -92,7 +92,6 @@ export default function ChatPanel() {
 
   return (
     <div style={styles.container}>
-      {/* Header */}
       <div style={styles.header}>
         <span style={styles.headerIcon}>🤖</span>
         <div>
@@ -101,9 +100,7 @@ export default function ChatPanel() {
         </div>
       </div>
 
-      {/* Messages Area */}
       <div style={styles.messagesArea}>
-        {/* Welcome message */}
         {messages.length === 0 && (
           <div style={styles.welcomeBox}>
             <p style={styles.welcomeText}>
@@ -114,10 +111,8 @@ export default function ChatPanel() {
           </div>
         )}
 
-        {/* Chat messages */}
         {messages.map((msg, index) => (
           <div key={index}>
-            {/* Tool badge */}
             {msg.role === 'assistant' && msg.tool_used && (
               <div style={styles.toolBadgeWrapper}>
                 <span
@@ -131,7 +126,6 @@ export default function ChatPanel() {
               </div>
             )}
 
-            {/* Message bubble */}
             <div
               style={{
                 ...styles.messageBubble,
@@ -145,7 +139,6 @@ export default function ChatPanel() {
           </div>
         ))}
 
-        {/* Loading indicator */}
         {isLoading && (
           <div style={styles.loadingWrapper}>
             <div style={styles.loadingDots}>
@@ -159,7 +152,6 @@ export default function ChatPanel() {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input Area */}
       <div style={styles.inputArea}>
         <textarea
           value={input}
@@ -297,7 +289,7 @@ const styles = {
     padding: '10px 12px',
     borderRadius: '8px',
     border: '1px solid #e5e7eb',
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: 'monospace',
     fontSize: '13px',
     resize: 'none',
     outline: 'none',
